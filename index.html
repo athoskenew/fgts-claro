@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-kit="fgts">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Calculadora de FGTS: Saque-Aniversário e Multa de 40% | FGTS Claro</title>
+  <meta name="description" content="Calcule o valor exato do Saque-Aniversário do FGTS pela tabela oficial, estime seu saldo acumulado com depósito de 8% e calcule a multa rescisória de 40%.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://ferramentasonline.site/fgts/">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFFFFF">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#2B2D30">
+  <meta name="generator" content="Kit Claro 2.0.0">
+  <link rel="icon" href="/fgts/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/cetrel/tokens.css?v=2.0.0">
+  <link rel="stylesheet" href="/kit.css?v=2.0.0">
+  <link rel="stylesheet" href="/fgts/app.css?v=2.0.0">
+  <script src="/cetrel/cetrel.js?v=2.0.0" defer></script>
+  <script src="/kit.js?v=2.0.0" defer></script>
+  <script src="/fgts/visual.js?v=2.0.0" defer></script>
+  <script src="/fgts/app.js?v=2.0.0" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "FGTS Claro",
+    "url": "https://ferramentasonline.site/fgts/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "pt-BR",
+    "description": "Calculadora gratuita de Saque-Aniversário do FGTS, depósito mensal de 8%, projeção de saldo acumulado e multa rescisória de 40%.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" }
+  }
+  </script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<header class="top no-print"><div class="wrap">
+  <a class="brand" href="/fgts/"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18" stroke="currentColor" stroke-width="2"/><circle cx="16.5" cy="14.5" r="1.5" fill="currentColor"/></svg></span><span>FGTS Claro</span></a>
+  <nav aria-label="Navegação">
+    <a href="#guias">Guias</a>
+    <a href="/">Ferramentas</a>
+    <ct-theme-toggle></ct-theme-toggle>
+  </nav>
+</div></header>
+
+<main id="conteudo" class="wrap">
+  <div class="intro">
+    <h1>Calculadora de FGTS</h1>
+    <p>Calcule quanto você pode sacar no Saque-Aniversário ou simule seu saldo acumulado de 8% ao mês e a multa rescisória de 40%.</p>
+  </div>
+
+  <section class="bench" id="calculadora" aria-label="Calculadora de FGTS">
+    <div class="bench-mode">
+      <ct-segmented id="modo" raised value="saque" label="Modo de cálculo">
+        <option value="saque">Saque-Aniversário</option>
+        <option value="acumulo">Saldo e Multa 40%</option>
+      </ct-segmented>
+    </div>
+
+    <div class="bench-grid">
+      <div class="form">
+        <div id="panel-saque">
+          <div class="row2">
+            <ct-field id="f-saldo" label="Saldo total no FGTS (R$)" type="text" inputmode="decimal" placeholder="Ex.: 12.500"></ct-field>
+            <ct-select id="f-mes" label="Mês de nascimento" value="2">
+              <option value="0">Janeiro</option>
+              <option value="1">Fevereiro</option>
+              <option value="2" selected>Março</option>
+              <option value="3">Abril</option>
+              <option value="4">Maio</option>
+              <option value="5">Junho</option>
+              <option value="6">Julho</option>
+              <option value="7">Agosto</option>
+              <option value="8">Setembro</option>
+              <option value="9">Outubro</option>
+              <option value="10">Novembro</option>
+              <option value="11">Dezembro</option>
+            </ct-select>
+          </div>
+        </div>
+
+        <div id="panel-acum" hidden>
+          <div class="row2">
+            <ct-field id="a-sal" label="Salário bruto mensal (R$)" type="text" inputmode="decimal" placeholder="Ex.: 4.000"></ct-field>
+            <ct-field id="a-meses" label="Meses trabalhados" type="text" inputmode="numeric" placeholder="Ex.: 36"></ct-field>
+          </div>
+          <div class="row2">
+            <ct-field id="a-ini" label="Saldo inicial (R$, opcional)" type="text" inputmode="decimal" placeholder="Ex.: 0"></ct-field>
+            <ct-select id="a-tipo" label="Multa rescisória" value="40">
+              <option value="40" selected>Sem justa causa (multa 40%)</option>
+              <option value="20">Acordo CLT (multa 20%)</option>
+              <option value="0">Apenas projeção de saldo</option>
+            </ct-select>
+          </div>
+        </div>
+
+        <div class="actions">
+          <ct-button id="btn-ex" variant="soft">Carregar exemplo</ct-button>
+          <ct-button id="btn-limpar" variant="ghost">Limpar</ct-button>
+        </div>
+      </div>
+
+      <div class="out" aria-live="polite" data-peek>
+        <div class="k-val" id="res-main">—</div>
+        <p class="k-note" id="res-sub">Informe o saldo total nas contas do FGTS para calcular o Saque-Aniversário.</p>
+        <div class="res-grid" id="res-grid"></div>
+        <div class="out-actions">
+          <ct-button id="btn-copy" variant="soft">Copiar resumo</ct-button>
+        </div>
+        <div class="fig" id="fig"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="guias">
+    <h2>Guias práticos sobre o FGTS</h2>
+    <div class="cards">
+      <a class="card" href="/fgts/tabela-saque-aniversario-fgts-aliquotas-e-parcela-adicional/">
+        <h3>Tabela do Saque-Aniversário do FGTS</h3>
+        <p>Todas as 7 faixas oficiais de alíquota (5% a 50%) e parcela adicional de R$ 50 a R$ 2.900.</p>
+      </a>
+      <a class="card" href="/fgts/como-calcular-multa-de-40-do-fgts/">
+        <h3>Como calcular a multa de 40% do FGTS</h3>
+        <p>Entenda sobre qual saldo incide a multa na demissão sem justa causa e no acordo CLT (20%).</p>
+      </a>
+      <a class="card" href="/fgts/quanto-a-empresa-deposita-de-fgts-por-mes-8-por-cento/">
+        <h3>Quanto a empresa deposita de FGTS por mês (8%)</h3>
+        <p>Veja o cálculo sobre salário, 13º, férias e horas extras, além da alíquota de 2% para jovem aprendiz.</p>
+      </a>
+      <a class="card" href="/fgts/saque-aniversario-ou-saque-rescisao-qual-vale-mais-a-pena/">
+        <h3>Saque-Aniversário ou Saque-Rescisão: qual escolher</h3>
+        <p>Compare prós, contras, carência de 25 meses para retorno e impacto em caso de demissão.</p>
+      </a>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Outras ferramentas de trabalho e CLT</h2>
+    <div class="cards">
+      <a class="card" href="https://ferramentasonline.site/rescisao/"><h3>Rescisão Clara</h3><p>Simule saldo de salário, aviso prévio, férias e 13º proporcionais.</p></a>
+      <a class="card" href="https://ferramentasonline.site/salario/"><h3>Salário Claro</h3><p>Calcule salário líquido CLT com INSS e IRRF progressivos.</p></a>
+      <a class="card" href="https://ferramentasonline.site/ferias/"><h3>Férias Claras</h3><p>Estime o líquido das férias com 1/3 constitucional e abono pecuniário.</p></a>
+    </div>
+  </section>
+</main>
+
+<footer class="bottom no-print">
+  <div class="wrap"><div class="fine"><span>FGTS Claro — Simulação informativa baseada na Lei nº 13.932/2019 e juros legais de 3% a.a. Consulte seu extrato oficial no aplicativo FGTS da Caixa. Cálculo 100% local.</span></div></div>
+</footer>
+</body>
+</html>
