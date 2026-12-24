@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Calculadora de FGTS: Saque-Aniversário e Multa de 40% | FGTS Claro</title>
-  <meta name="description" content="Calcule o valor exato do Saque-Aniversário do FGTS pela tabela oficial, estime seu saldo acumulado com depósito de 8% e calcule a multa rescisória de 40%.">
+  <title>Calculadora de FGTS: saque-aniversário e multa rescisória</title>
+  <meta name="description" content="Simule Saque-Aniversário, depósitos e multa rescisória do FGTS. Veja estimativas sem informar CPF ou senha.">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://ferramentasonline.site/fgts/"
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="Kit Claro">
-  <meta property="og:title" content="Calculadora de FGTS: Saque-Aniversário e Multa de 40% | FGTS Claro">
-  <meta property="og:description" content="Calcule o valor exato do Saque-Aniversário do FGTS pela tabela oficial, estime seu saldo acumulado com depósito de 8% e calcule a multa rescisória de 40%.">
+  <meta property="og:title" content="Calculadora de FGTS: saque-aniversário e multa rescisória">
+  <meta property="og:description" content="Simule Saque-Aniversário, depósitos e multa rescisória do FGTS. Veja estimativas sem informar CPF ou senha.">
   <meta property="og:url" content="https://ferramentasonline.site/fgts/">  <meta name="twitter:title" content="Calculadora de FGTS: Saque-Aniversário e Multa de 40% | FGTS Claro">
   <meta name="twitter:description" content="Calcule o valor exato do Saque-Aniversário do FGTS pela tabela oficial, estime seu saldo acumulado com depósito de 8% e calcule a multa rescisória de 40%.">>
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFFFFF">
@@ -21,7 +21,7 @@
   <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/cetrel/tokens.css?v=2.0.0">
   <link rel="stylesheet" href="/kit.css?v=2.0.0">
-  <link rel="stylesheet" href="/fgts/app.css?v=2.0.0">
+  <link rel="stylesheet" href="/fgts/app.css?v=2.0.1">
   <script src="/cetrel/cetrel.js?v=2.0.0" defer></script>
   <script src="/kit.js?v=2.0.0" defer></script>
   <script src="/fgts/visual.js?v=2.0.0" defer></script>
@@ -46,6 +46,38 @@
   <meta property="og:image:alt" content="Calculadora de FGTS — ferramenta online gratuita em ferramentasonline.site/fgts/">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://ferramentasonline.site/fgts/og-cover.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Preciso informar CPF ou senha para simular o Saque-Aniversário?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Não. A ferramenta pede o saldo total informado por você e o mês de nascimento, sem credenciais da Caixa ou gov.br. Para o saldo oficial, consulte o app FGTS da Caixa."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "A estimativa de saldo futuro inclui TR e distribuição de lucros?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Não. O modo de acumulação usa a hipótese de juros de 3% ao ano e depósitos mensais; não projeta a TR variável nem a distribuição anual de resultados. Trate o total como estimativa, não extrato."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "O cálculo do Saque-Aniversário usa salário ou saldo do FGTS?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Usa o saldo total informado para aplicar a faixa, alíquota e parcela adicional exibidas na ferramenta; não usa o salário mensal nesse modo. Confira saldo e regras vigentes no canal oficial."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <a class="skip" href="#conteudo">Ir para o conteúdo</a>
@@ -155,6 +187,14 @@
       <a class="card" href="https://ferramentasonline.site/rescisao/"><h3>Rescisão Clara</h3><p>Simule saldo de salário, aviso prévio, férias e 13º proporcionais.</p></a>
       <a class="card" href="https://ferramentasonline.site/salario/"><h3>Salário Claro</h3><p>Calcule salário líquido CLT com INSS e IRRF progressivos.</p></a>
       <a class="card" href="https://ferramentasonline.site/ferias/"><h3>Férias Claras</h3><p>Estime o líquido das férias com 1/3 constitucional e abono pecuniário.</p></a>
+    </div>
+  </section>
+  <section class="sec kc-faq-sec no-print" id="faq" aria-labelledby="faq-t">
+    <h2 id="faq-t">Perguntas frequentes</h2>
+    <div class="kc-faq">
+      <details><summary>Preciso informar CPF ou senha para simular o Saque-Aniversário?</summary><p>Não. A ferramenta pede o saldo total informado por você e o mês de nascimento, sem credenciais da Caixa ou gov.br. Para o saldo oficial, consulte o app FGTS da Caixa.</p></details>
+      <details><summary>A estimativa de saldo futuro inclui TR e distribuição de lucros?</summary><p>Não. O modo de acumulação usa a hipótese de juros de 3% ao ano e depósitos mensais; não projeta a TR variável nem a distribuição anual de resultados. Trate o total como estimativa, não extrato.</p></details>
+      <details><summary>O cálculo do Saque-Aniversário usa salário ou saldo do FGTS?</summary><p>Usa o saldo total informado para aplicar a faixa, alíquota e parcela adicional exibidas na ferramenta; não usa o salário mensal nesse modo. Confira saldo e regras vigentes no canal oficial.</p></details>
     </div>
   </section>
 </main>
